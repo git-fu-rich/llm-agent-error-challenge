@@ -1,0 +1,91 @@
+=== 1. Benchmark labels: original vs identifier vs content-verified ===
+OpenManus traces: 30; GAIA question also found in a Magentic-One trace for 27
+original field | n = 615 | cells: {'ProgramDev / GPT-4o': 'ChatDev/MetaGPT/OpenManus', 'ProgramDev-v2 / CodeLlama': 'ChatDev/MetaGPT', 'ProgramDev-v2 / Qwen': 'ChatDev/MetaGPT'}
+trace identifier (first draft) | n = 615 | cells: {'ProgramDev / GPT-4o': 'ChatDev/MetaGPT/OpenManus', 'ProgramDev-v2 / CodeLlama': 'ChatDev/MetaGPT', 'ProgramDev-v2 / GPT-4o': 'ChatDev/MetaGPT', 'ProgramDev-v2 / Qwen': 'ChatDev/MetaGPT'}
+content-verified (OpenManus = GAIA) | n = 780 | cells: {'GAIA / GPT-4o': 'Magentic/OpenManus', 'ProgramDev / GPT-4o': 'ChatDev/MetaGPT', 'ProgramDev-v2 / CodeLlama': 'ChatDev/MetaGPT', 'ProgramDev-v2 / GPT-4o': 'ChatDev/MetaGPT', 'ProgramDev-v2 / Qwen': 'ChatDev/MetaGPT'}
+exclude 300 conflicting records | n = 580 | cells: {'GAIA / GPT-4o': 'Magentic/OpenManus', 'ProgramDev / GPT-4o': 'ChatDev/MetaGPT', 'ProgramDev-v2 / CodeLlama': 'ChatDev/MetaGPT', 'ProgramDev-v2 / Qwen': 'ChatDev/MetaGPT'}
+                                labels    n  cells       LR  df    p  OR_MetaGPT  OR_OpenManus
+0                       original field  615      3  134.930   2  0.0      11.012         2.162
+1       trace identifier (first draft)  615      4  136.159   2  0.0      11.111         1.525
+2  content-verified (OpenManus = GAIA)  780      5  136.529   2  0.0      11.113         0.602
+3      exclude 300 conflicting records  580      4   78.648   2  0.0      10.906         0.602
+
+Main matched sample (content-verified): 780 traces; 5 cells; 299 distinct tasks
+                                     size  sum   mean
+cell                      mas_name                   
+GAIA / GPT-4o             Magentic    165  113  0.685
+                          OpenManus    30   17  0.567
+ProgramDev / GPT-4o       ChatDev      30   11  0.367
+                          MetaGPT      30   30  1.000
+ProgramDev-v2 / CodeLlama ChatDev      29   29  1.000
+                          MetaGPT     100   97  0.970
+ProgramDev-v2 / GPT-4o    ChatDev     100   35  0.350
+                          MetaGPT     100   86  0.860
+ProgramDev-v2 / Qwen      ChatDev      96   26  0.271
+                          MetaGPT     100   79  0.790
+
+=== 2. Cell-specific odds ratios (exact conditional 95% CI; Haldane point estimate where a cell has 0 or 100%) ===
+                        cell               contrast  share_fw  share_ref  n_fw  n_ref  OR_haldane  CI_low  CI_high  p_fisher
+0              GAIA / GPT-4o  OpenManus vs Magentic     0.567      0.685    30    165       0.600   0.254    1.459     0.213
+1        ProgramDev / GPT-4o     MetaGPT vs ChatDev     1.000      0.367    30     30     103.435   9.946      inf     0.000
+2  ProgramDev-v2 / CodeLlama     MetaGPT vs ChatDev     0.970      1.000   100     29       0.472   0.000    8.444     1.000
+3     ProgramDev-v2 / GPT-4o     MetaGPT vs ChatDev     0.860      0.350   100    100      11.007   5.418   24.683     0.000
+4       ProgramDev-v2 / Qwen     MetaGPT vs ChatDev     0.790      0.271   100     96       9.837   4.998   20.698     0.000
+
+=== 3. Heterogeneity of the MetaGPT-ChatDev effect across the 4 ProgramDev cells ===
+Breslow-Day (Haldane-corrected): chi2 = 11.60, p = 0.0089; MH OR = 10.52
+Firth LR test of MetaGPT x cell interaction: chi2(3) = 13.28, p = 0.0041
+Without the CodeLlama cell: Breslow-Day chi2 = 3.33, p = 0.1892; MH OR = 11.95
+
+=== 4. Main model and sensitivity (content-verified sample) ===
+LR test of framework (2 df): ML chi2 = 136.5, p = 2.3e-30; Firth chi2 = 140.3, p = 3.4e-31; with log length chi2 = 53.6, p = 2.2e-12
+                                  model       term       OR   CI_low   CI_high      p
+0                (a) ML, model-based SE    MetaGPT   11.113    7.092    17.414  0.000
+1                (a) ML, model-based SE  OpenManus    0.602    0.272     1.331  0.210
+2          (b) ML, SE clustered by task    MetaGPT   11.113    7.278    16.967  0.000
+3          (b) ML, SE clustered by task  OpenManus    0.602    0.270     1.343  0.215
+4                   (c) Firth penalised    MetaGPT   10.819    6.926    16.900  0.000
+5                   (c) Firth penalised  OpenManus    0.600    0.271     1.325  0.206
+6  (d) + log trace length, clustered SE    MetaGPT  734.129  102.056  5280.909  0.000
+7  (d) + log trace length, clustered SE  OpenManus    0.677    0.268     1.710  0.409
+8         (e) + log trace length, Firth    MetaGPT  661.970  100.088  4378.172  0.000
+9         (e) + log trace length, Firth  OpenManus    0.674    0.295     1.542  0.350
+Separation: cells with 0% or 100% in one framework: {('ProgramDev / GPT-4o', 'MetaGPT'): 1.0, ('ProgramDev-v2 / CodeLlama', 'ChatDev'): 1.0}
+Length overlap: log length by framework within cells
+                                       min    50%    max
+cell                      mas_name                      
+GAIA / GPT-4o             Magentic   10.00  10.82  12.55
+                          OpenManus   9.67  10.57  11.97
+ProgramDev / GPT-4o       ChatDev    12.06  12.72  12.93
+                          MetaGPT     8.37   9.09   9.39
+ProgramDev-v2 / CodeLlama ChatDev    13.19  13.41  13.73
+                          MetaGPT     8.61  10.10  10.49
+ProgramDev-v2 / GPT-4o    ChatDev    12.07  12.39  12.99
+                          MetaGPT     7.14   8.96   9.35
+ProgramDev-v2 / Qwen      ChatDev    12.93  13.16  14.51
+                          MetaGPT     8.30   9.05  10.03
+
+=== 5. Per failure mode: prevalence by framework (all 1,536) and matched OR ===
+                U  FM_2_5  FM_3_2  FM_3_3
+mas_name                                 
+AG2         0.320   0.075   0.171   0.266
+AppWorld    0.690   0.034   0.345   0.621
+ChatDev     0.396   0.176   0.337   0.216
+HyperAgent  0.767   0.300   0.700   0.600
+Magentic    0.685   0.194   0.418   0.582
+MetaGPT     0.893   0.423   0.570   0.530
+OpenManus   0.567   0.033   0.233   0.500
+All         0.553   0.205   0.352   0.383
+               outcome  share_all  LR_firth    p  OR_MetaGPT_vs_ChatDev           CI_M  OR_OpenManus_vs_Magentic          CI_O
+0          Composite U      0.553   140.338  0.0                 10.819  [6.93, 16.90]                     0.600  [0.27, 1.32]
+1          FM-2.5 only      0.205    32.142  0.0                  2.695   [1.77, 4.10]                     0.209  [0.04, 1.16]
+2          FM-3.2 only      0.352    22.881  0.0                  1.962   [1.37, 2.80]                     0.443  [0.18, 1.08]
+3          FM-3.3 only      0.383    44.836  0.0                  3.277   [2.23, 4.81]                     0.720  [0.33, 1.57]
+4        FM-3.2 or 3.3      0.522   118.354  0.0                  8.230  [5.41, 12.51]                     0.687  [0.31, 1.51]
+5  Broader (+3.1, 2.2)      0.578   146.761  0.0                 12.371  [7.76, 19.72]                     1.148  [0.46, 2.83]
+
+Correlation among the three modes (phi), all 1,536:
+        FM_2_5  FM_3_2  FM_3_3
+FM_2_5    1.00    0.30    0.27
+FM_3_2    0.30    1.00    0.34
+FM_3_3    0.27    0.34    1.00

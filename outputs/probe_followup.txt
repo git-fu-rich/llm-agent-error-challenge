@@ -1,0 +1,21 @@
+model: Qwen/Qwen2.5-3B-Instruct
+prefixes longer than 4096 tokens: 9 of 400
+positive prefixes whose annotated error step was cut off by truncation: 3 of 266
+
+=== ALL 400 PREFIXES (n = 400) ===
+layers chosen in the 5 outer folds: [36, 32, 36, 35, 29]
+probe (nested)               stage-matched AUC 0.687  95% CI [0.618, 0.758]
+text, full prefix            stage-matched AUC 0.652  95% CI [0.557, 0.742]
+text, same 4096-token text   stage-matched AUC 0.653  95% CI [0.558, 0.745]
+text, last step only         stage-matched AUC 0.632  95% CI [0.553, 0.713]
+probe minus text (full prefix): +0.038  95% CI [-0.057, +0.137]  one-sided bootstrap p (probe <= text) = 0.227
+(0.3 min)
+
+=== EXCLUDING PREFIXES WHOSE ERROR WAS TRUNCATED (n = 397) ===
+layers chosen in the 5 outer folds: [36, 36, 36, 30, 36]
+probe (nested)               stage-matched AUC 0.689  95% CI [0.615, 0.760]
+text, full prefix            stage-matched AUC 0.680  95% CI [0.584, 0.768]
+text, same 4096-token text   stage-matched AUC 0.678  95% CI [0.582, 0.767]
+text, last step only         stage-matched AUC 0.649  95% CI [0.574, 0.729]
+probe minus text (full prefix): +0.011  95% CI [-0.074, +0.106]  one-sided bootstrap p (probe <= text) = 0.412
+(0.3 min)

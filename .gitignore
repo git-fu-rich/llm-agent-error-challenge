@@ -1,0 +1,6 @@
+.env
+*.npz
+MAD_full_dataset.json
+__pycache__/
+.venv/
+.DS_Store

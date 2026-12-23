@@ -1,0 +1,31 @@
+row,benchmark_field,benchmark_from_identifier,gaia_prompt_found,question_start,matching_magentic_rows,n_matches,task_id
+60,ProgramDev,ProgramDev,True,You are a telecommunications engineer who wants to...,784,1,GAIA:784
+61,ProgramDev,ProgramDev,True,"In the fictional language of Tizin, basic sentence...",787,1,GAIA:787
+62,ProgramDev,ProgramDev,True,Of the cities within the United States where U.S. ...,817,1,GAIA:817
+63,ProgramDev,ProgramDev,True,What was the actual enrollment count of the clinic...,810,1,GAIA:810
+64,ProgramDev,ProgramDev,True,Where were the Vietnamese specimens described by K...,816,1,GAIA:816
+65,ProgramDev,ProgramDev,True,On Cornell Law School website's legal information ...,801,1,GAIA:801
+66,ProgramDev,ProgramDev,True,What writer is quoted by Merriam-Webster for the W...,794,1,GAIA:794
+67,ProgramDev,ProgramDev,True,In Emily Midkiff's June 2014 article in a journal ...,815,1,GAIA:815
+68,ProgramDev,ProgramDev,True,"As a comma separated list with no whitespace, usin...",806,1,GAIA:806
+69,ProgramDev,ProgramDev,True,On the BBC Earth YouTube video of the Top 5 Sillie...,777,1,GAIA:777
+70,ProgramDev,ProgramDev,True,How many slides in a3fbeb63-0e8c-4a11-bff6-0e3b484...,,0,GAIA:om70
+71,ProgramDev,ProgramDev,True,Of the authors (First M. Last) that worked on the ...,788,1,GAIA:788
+72,ProgramDev,ProgramDev,True,In Nature journal's Scientific Reports conference ...,814,1,GAIA:814
+73,ProgramDev,ProgramDev,True,What is the surname of the equine veterinarian men...,819,1,GAIA:819
+74,ProgramDev,ProgramDev,True,Who did the actor who played Ray in the Polish-lan...,783,1,GAIA:783
+75,ProgramDev,ProgramDev,False,,,0,GAIA:om75
+76,ProgramDev,ProgramDev,True,Who are the pitchers with the number before and af...,811,1,GAIA:811
+77,ProgramDev,ProgramDev,True,"In the year 2022, and before December, what does '...",807,1,GAIA:807
+78,ProgramDev,ProgramDev,True,What country had the least number of athletes at t...,821,1,GAIA:821
+79,ProgramDev,ProgramDev,True,"Bob was invited to participate in a game show, and...",826,1,GAIA:826
+80,ProgramDev,ProgramDev,True,Review the chess position provided in the image cc...,,0,GAIA:om80
+81,ProgramDev,ProgramDev,True,Here's a fun riddle that I think you'll enjoy. You...,828,1,GAIA:828
+82,ProgramDev,ProgramDev,True,What was the complete title of the book in which t...,824,1,GAIA:824
+83,ProgramDev,ProgramDev,True,"Hi, I'm making a pie but I could use some help wit...",808,1,GAIA:808
+84,ProgramDev,ProgramDev,True,In the video https://www.youtube.com/watch?v=L1vXC...,812,1,GAIA:812
+85,ProgramDev,ProgramDev,True,"You are Van Helsing, a renowned vampire hunter. A ...",818,1,GAIA:818
+86,ProgramDev,ProgramDev,True,"In the Scikit-Learn July 2017 changelog, what othe...",823,1,GAIA:823
+87,ProgramDev,ProgramDev,True,"On June 6, 2023, an article by Carolyn Collins Pet...",804,1,GAIA:804
+88,ProgramDev,ProgramDev,True,An office held a Secret Santa gift exchange where ...,822,1,GAIA:822
+89,ProgramDev,ProgramDev,True,"My family reunion is this week, and I was assigned...",825,1,GAIA:825
